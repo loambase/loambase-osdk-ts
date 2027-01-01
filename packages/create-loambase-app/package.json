@@ -1,6 +1,6 @@
 {
   "name": "create-loambase-app",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "type": "module",
   "description": "Scaffold a new LoamBase Foundry custom React or Vue 3 app (starter or industry warroom template)",
   "license": "Apache-2.0",

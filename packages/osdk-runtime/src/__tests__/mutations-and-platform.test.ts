@@ -537,7 +537,7 @@ describe('OSDK Runtime mutations, batch-write, links, stage-plan, media, value-t
     let nowMs = 1_700_000_000_000;
     vi.spyOn(Date, 'now').mockImplementation(() => nowMs);
 
-    const tokenRequests: Array<{ url: string; body: string; tenantId?: string }> = [];
+    const tokenRequests: Array<{ url: string; body: string; hasTenantHeader: boolean }> = [];
     const mockFetch = (async (input: string | URL | Request, init?: RequestInit) => {
       const url = String(input);
       const headers = extractHeaders(init?.headers);
@@ -546,7 +546,7 @@ describe('OSDK Runtime mutations, batch-write, links, stage-plan, media, value-t
         tokenRequests.push({
           url,
           body: String(init?.body ?? ''),
-          tenantId: headers['x-tenant-id'],
+          hasTenantHeader: headers['x-tenant-id'] !== undefined,
         });
         return new Response(
           JSON.stringify({
@@ -569,7 +569,6 @@ describe('OSDK Runtime mutations, batch-write, links, stage-plan, media, value-t
       clientId: 'sp-client-1',
       clientSecret: 'sp-secret-xyz',
       scope: 'ontology.read ontology.write',
-      tenantId: 'tenant-demo',
       refreshSkewMs: 30_000,
       fetch: mockFetch,
     });
@@ -602,7 +601,7 @@ describe('OSDK Runtime mutations, batch-write, links, stage-plan, media, value-t
 
     const form = new URLSearchParams(tokenRequests[0]!.body);
     expect(tokenRequests[0]!.url).toBe('http://127.0.0.1:8080/api/v1/iam/oauth/token');
-    expect(tokenRequests[0]!.tenantId).toBe('tenant-demo');
+    expect(tokenRequests[0]!.hasTenantHeader).toBe(false);
     expect(form.get('grant_type')).toBe('client_credentials');
     expect(form.get('client_id')).toBe('sp-client-1');
     expect(form.get('client_secret')).toBe('sp-secret-xyz');

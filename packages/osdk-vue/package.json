@@ -1,6 +1,6 @@
 {
   "name": "@loambase/osdk-vue",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "description": "Vue 3 composables, plugin, and isomorphic transport runtime for Loambase Foundry custom apps",
   "license": "Apache-2.0",
   "repository": {

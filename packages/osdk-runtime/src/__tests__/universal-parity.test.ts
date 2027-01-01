@@ -98,7 +98,6 @@ describe('@loambase/osdk-runtime universal HTTP parity', () => {
       baseUrl: 'http://127.0.0.1:8080',
       authToken: 'tok-abc',
       workspaceId: 'ws_demo',
-      tenantId: 'tenant-1',
       fetch: mockFetch,
     });
 

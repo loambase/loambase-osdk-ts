@@ -119,7 +119,7 @@ export function inferSelfRepairHint(ctx: SelfRepairHintContext): {
     const targetObj = ctx.objectName || '<object>';
     return {
       retryable: false,
-      fixHint: 'Current principal lacks RBAC/RLS permission for this operation (check workspace membership, object READ/WRITE/EXECUTE policies, and X-Tenant-Id / X-Workspace-Id headers).',
+      fixHint: 'Current principal lacks RBAC/RLS permission for this operation (check workspace membership, object READ/WRITE/EXECUTE policies, and X-Workspace-Id header).',
       suggestedCommand: 'osdk permission ls',
       ...(targetObj !== '<object>' ? { candidates: [`osdk permission grant ${targetObj} --action READ`] } : {}),
     };

@@ -1228,7 +1228,6 @@ export interface OntologyClientLike {
     baseUrl: string;
     authToken?: string | (() => string | Promise<string>);
     workspaceId?: string;
-    tenantId?: string;
     getTraceId?: () => string | undefined;
     headers?: Record<string, string>;
     fetch?: typeof fetch;
@@ -1241,7 +1240,6 @@ export interface HttpTransportConfig {
   baseUrl?: string;
   authToken?: string | (() => string | undefined | Promise<string | undefined>);
   workspaceId?: string;
-  tenantId?: string;
   getTraceId?: () => string | undefined;
   headers?: Record<string, string>;
   fetchImpl?: typeof fetch;
@@ -1260,7 +1258,6 @@ export function createHttpTransport(config: HttpTransportConfig): LoambaseTransp
   const fetchFn = config.fetchImpl || clientCfg?.fetch || globalThis.fetch.bind(globalThis);
   const authTokenSource = config.authToken ?? clientCfg?.authToken;
   const workspaceId = config.workspaceId ?? clientCfg?.workspaceId;
-  const tenantId = config.tenantId ?? clientCfg?.tenantId;
   const getTraceId = config.getTraceId ?? clientCfg?.getTraceId;
   const staticHeaders = { ...(clientCfg?.headers ?? {}), ...(config.headers ?? {}) };
 
@@ -1274,7 +1271,6 @@ export function createHttpTransport(config: HttpTransportConfig): LoambaseTransp
       typeof authTokenSource === 'function' ? await authTokenSource() : authTokenSource;
     if (token) headers['Authorization'] = /^bearer\s/i.test(token) ? token : `Bearer ${token}`;
     if (workspaceId) headers['X-Workspace-Id'] = workspaceId;
-    if (tenantId) headers['X-Tenant-Id'] = tenantId;
     const tid = getTraceId?.();
     if (tid) headers['X-Trace-Id'] = tid;
     return headers;

@@ -51,7 +51,6 @@ export interface RuntimeHttpRequestConfig {
   baseUrl: string;
   authToken?: string | (() => string | Promise<string>);
   workspaceId?: string;
-  tenantId?: string;
   getTraceId?: () => string | undefined;
   /** Optional W3C Trace Context provider injecting the `traceparent` request header. */
   getTraceparent?: () => string | undefined;
@@ -244,9 +243,6 @@ export async function resolveRuntimeHeaders(
   };
   if (config.workspaceId && !hasHeaderCaseInsensitive(headers, 'X-Workspace-Id')) {
     headers['X-Workspace-Id'] = config.workspaceId;
-  }
-  if (config.tenantId && !hasHeaderCaseInsensitive(headers, 'X-Tenant-Id')) {
-    headers['X-Tenant-Id'] = config.tenantId;
   }
   if (config.authToken && !hasHeaderCaseInsensitive(headers, 'Authorization')) {
     const token =

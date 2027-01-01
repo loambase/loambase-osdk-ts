@@ -89,13 +89,12 @@ beforeEach(() => {
 });
 
 describe('OntologyClient', () => {
-  it('injects Authorization, workspaceId, tenantId, traceId, and traceparent headers on fetch requests', async () => {
+  it('injects Authorization, workspaceId, traceId, and traceparent headers without X-Tenant-Id', async () => {
     const { calls, mockFetch } = createFetchHarness(() =>
       jsonOk({ records: [], page: { total: 0, current: 1, size: 10 } }),
     );
     const client = makeClient(mockFetch, {
       workspaceId: 'ws-42',
-      tenantId: 'tenant-a',
       getTraceId: () => 'trace-abc',
       getTraceparent: () => '00-4bf92f3577b34da6a3ce929d0e0e4736-00f067aa0ba902b7-01',
     });
@@ -105,7 +104,7 @@ describe('OntologyClient', () => {
     expect(calls).toHaveLength(1);
     expect(calls[0]?.headers['authorization']).toBe('Bearer token');
     expect(calls[0]?.headers['x-workspace-id']).toBe('ws-42');
-    expect(calls[0]?.headers['x-tenant-id']).toBe('tenant-a');
+    expect(calls[0]?.headers['x-tenant-id']).toBeUndefined();
     expect(calls[0]?.headers['x-trace-id']).toBe('trace-abc');
     expect(calls[0]?.headers['traceparent']).toBe(
       '00-4bf92f3577b34da6a3ce929d0e0e4736-00f067aa0ba902b7-01',

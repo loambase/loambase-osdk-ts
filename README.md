@@ -22,7 +22,7 @@ npm create loambase-app@latest my-app -- --template starter --mode offline --yes
 npm create loambase-app@latest my-vue-app -- --template vue --mode offline --yes
 
 # 2. Or install the standalone runtime
-npm install @loambase/osdk-runtime@^0.2.0
+npm install @loambase/osdk-runtime@^0.2.1
 ```
 
 ## Local Development

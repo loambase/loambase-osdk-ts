@@ -58,8 +58,6 @@ export interface OntologyClientConfig {
   authToken?: string | (() => string | Promise<string>);
   /** 工作空间 ID（自动注入 X-Workspace-Id Header）。 */
   workspaceId?: string;
-  /** 租户 ID（自动注入 X-Tenant-Id Header，多租户直连场景使用）。 */
-  tenantId?: string;
   /** 可选 TraceId 供给器（自动透传 X-Trace-Id 链路追踪头）。 */
   getTraceId?: () => string | undefined;
   /** 可选 W3C Trace Context 供给器（自动透传 `traceparent` 分布式追踪头）。 */
@@ -103,7 +101,6 @@ export class OntologyClient {
       baseUrl: config.baseUrl,
       authToken: config.authToken,
       workspaceId: config.workspaceId,
-      tenantId: config.tenantId,
       getTraceId: config.getTraceId,
       getTraceparent: config.getTraceparent,
       headers: config.headers,
@@ -366,7 +363,6 @@ export class OntologyClient {
     }
 
     const workspaceId = overrides?.workspaceId ?? (env.LOAMBASE_WORKSPACE_ID?.trim() || undefined);
-    const tenantId = overrides?.tenantId ?? (env.LOAMBASE_TENANT_ID?.trim() || undefined);
 
     let authToken = overrides?.authToken;
     if (authToken === undefined) {
@@ -382,7 +378,6 @@ export class OntologyClient {
           clientSecret,
           scope: env.LOAMBASE_SCOPE?.trim() || undefined,
           audience: env.LOAMBASE_AUDIENCE?.trim() || undefined,
-          tenantId,
           fetch: overrides?.fetch,
         });
       } else if (env.LOAMBASE_TOKEN?.trim()) {
@@ -395,7 +390,6 @@ export class OntologyClient {
       baseUrl,
       ...(authToken !== undefined ? { authToken } : {}),
       ...(workspaceId !== undefined ? { workspaceId } : {}),
-      ...(tenantId !== undefined ? { tenantId } : {}),
     };
   }
 

@@ -1,6 +1,6 @@
 {
   "name": "loambase-osdk-ts",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "private": true,
   "type": "module",
   "description": "Official open-source TypeScript, React 19, Vue 3 runtimes and app scaffolder for LoamBase Foundry OSDK (Apache-2.0)",

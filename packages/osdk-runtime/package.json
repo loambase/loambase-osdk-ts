@@ -1,6 +1,6 @@
 {
   "name": "@loambase/osdk-runtime",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "type": "module",
   "description": "TypeScript Ontology SDK runtime for Loambase Foundry",
   "license": "Apache-2.0",

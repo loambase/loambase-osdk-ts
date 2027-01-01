@@ -14,8 +14,6 @@ export interface ServicePrincipalTokenProviderConfig {
   scope?: string;
   /** 可选 audience 声明。 */
   audience?: string;
-  /** 可选租户 ID（自动注入 `X-Tenant-Id` 请求头）。 */
-  tenantId?: string;
   /** 提前刷新窗口（毫秒，默认 30_000ms）。 */
   refreshSkewMs?: number;
   /** 可选自定义 fetch 实现。 */
@@ -80,9 +78,6 @@ export function createServicePrincipalTokenProvider(
       'Content-Type': 'application/x-www-form-urlencoded',
       Accept: 'application/json',
     };
-    if (config.tenantId) {
-      headers['X-Tenant-Id'] = config.tenantId;
-    }
 
     const res = await fetchFn(tokenUrl, {
       method: 'POST',

@@ -86,7 +86,6 @@ describe('@loambase/osdk-react isomorphic transport parity (Bridge / Http+Ontolo
       baseUrl: 'http://127.0.0.1:8080',
       authToken: 'iso-token',
       workspaceId: 'ws_iso',
-      tenantId: 'tenant-1',
       fetch: mockFetch,
     });
 

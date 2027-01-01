@@ -1,6 +1,6 @@
 {
   "name": "@loambase/osdk-react",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "description": "React hooks and isomorphic transport runtime for Loambase Foundry custom apps",
   "license": "Apache-2.0",
   "repository": {

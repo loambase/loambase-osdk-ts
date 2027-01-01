@@ -631,7 +631,6 @@ describe('OntologyClient.fromEnv() and verifySchema()', () => {
   const envKeys = [
     'LOAMBASE_BASE_URL',
     'LOAMBASE_WORKSPACE_ID',
-    'LOAMBASE_TENANT_ID',
     'LOAMBASE_TOKEN',
     'LOAMBASE_CLIENT_ID',
     'LOAMBASE_CLIENT_SECRET',
@@ -662,7 +661,6 @@ describe('OntologyClient.fromEnv() and verifySchema()', () => {
     // 1. Static token mode
     process.env.LOAMBASE_BASE_URL = 'http://env.loambase.local';
     process.env.LOAMBASE_WORKSPACE_ID = 'ws_env';
-    process.env.LOAMBASE_TENANT_ID = 'tenant_env';
     process.env.LOAMBASE_TOKEN = 'env-bearer-tok';
 
     const seenHeaders: Array<Record<string, string>> = [];
@@ -676,8 +674,8 @@ describe('OntologyClient.fromEnv() and verifySchema()', () => {
     expect(seenHeaders[0]).toMatchObject({
       authorization: 'Bearer env-bearer-tok',
       'x-workspace-id': 'ws_env',
-      'x-tenant-id': 'tenant_env',
     });
+    expect(seenHeaders[0]?.['x-tenant-id']).toBeUndefined();
 
     // 2. Service Principal mode when LOAMBASE_CLIENT_ID & LOAMBASE_CLIENT_SECRET exist
     process.env.LOAMBASE_CLIENT_ID = 'sp-id-1';
@@ -689,7 +687,7 @@ describe('OntologyClient.fromEnv() and verifySchema()', () => {
       if (url === 'http://env.loambase.local/api/v1/iam/oauth/token') {
         const headers = extractHeaders(init?.headers);
         expect(headers['content-type']).toContain('application/x-www-form-urlencoded');
-        expect(headers['x-tenant-id']).toBe('tenant_env');
+        expect(headers['x-tenant-id']).toBeUndefined();
         return new Response(
           JSON.stringify({ access_token: 'sp-access-tok', expires_in: 600 }),
           { status: 200, headers: { 'content-type': 'application/json' } },
