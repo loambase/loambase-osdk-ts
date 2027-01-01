@@ -120,6 +120,7 @@ jobs:
             NPM_AUTH_ARGS=(--userconfig "${TMP_NPMRC}")
           fi
 
+          STAGED_PACKAGES=()
           for dir in packages/osdk-runtime packages/osdk-react packages/osdk-vue packages/create-loambase-app; do
             PKG_NAME="$(node -p "require('./' + process.argv[1] + '/package.json').name" "${dir}")"
             if npm view "${PKG_NAME}@${VERSION}" version >/dev/null 2>&1; then
@@ -131,8 +132,34 @@ jobs:
             if [[ ! -f "${TGZ}" ]]; then
               TGZ="${TMP_PACK_DIR}/$(basename "${TGZ}")"
             fi
-            npm publish "${TGZ}" --access public --provenance --tag "${DIST_TAG}" "${NPM_AUTH_ARGS[@]}"
+            PUBLISH_LOG="${TMP_PACK_DIR}/publish.log"
+            set +e
+            npm publish "${TGZ}" --access public --provenance --tag "${DIST_TAG}" "${NPM_AUTH_ARGS[@]}" 2>&1 | tee "${PUBLISH_LOG}"
+            PUBLISH_RC=${PIPESTATUS[0]}
+            set -e
+            if [[ ${PUBLISH_RC} -ne 0 ]]; then
+              if grep -q "E_STAGE_REQUIRED" "${PUBLISH_LOG}"; then
+                echo "[stage] Token requires npm staged publishing; staging ${PKG_NAME}@${VERSION}..."
+                npm stage publish "${TGZ}" --access public --provenance --tag "${DIST_TAG}" "${NPM_AUTH_ARGS[@]}"
+                STAGED_PACKAGES+=("${PKG_NAME}@${VERSION}")
+              else
+                exit ${PUBLISH_RC}
+              fi
+            fi
           done
+
+          if [[ ${#STAGED_PACKAGES[@]} -gt 0 ]]; then
+            {
+              echo "### npm Staged Releases Pending 2FA Approval"
+              echo ""
+              echo "The following packages were staged with Sigstore provenance (npm token requires staged approval):"
+              for p in "${STAGED_PACKAGES[@]}"; do
+                printf -- '- `%s`\n' "${p}"
+              done
+              echo ""
+              printf '%s\n' 'Approve them on https://www.npmjs.com or via `npm stage list` + `npm stage approve <id>`.'
+            } | tee -a "${GITHUB_STEP_SUMMARY}"
+          fi
 
       - name: Create GitHub Release
         shell: bash
