@@ -1,0 +1,39 @@
+{
+  "name": "@loambase/osdk-app-core",
+  "version": "0.2.0",
+  "private": true,
+  "description": "Framework-agnostic isomorphic transport, cache, and CLS formatting core for Loambase custom app SDKs (React, Vue)",
+  "license": "Apache-2.0",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/loambase/loambase-osdk-ts.git",
+    "directory": "packages/osdk-app-core"
+  },
+  "type": "module",
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "require": "./dist/index.cjs"
+    }
+  },
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "build": "tsup",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "clean": "rm -rf dist"
+  },
+  "devDependencies": {
+    "@loambase/osdk-runtime": "workspace:*",
+    "@types/node": "^22.0.0",
+    "tsup": "^8.5.1",
+    "typescript": "^5.7.2",
+    "vitest": "^2.1.9"
+  }
+}

@@ -1,0 +1,402 @@
+/* Auto-synced from fe/src/styles/tokens/ (Loambase Design System v3) */
+
+/**
+ * 语义色 Token 单一真源（OKLCH 亮/暗成对定义）。
+ *
+ * 分层：
+ * 1. 基础面/字/边（background / card / popover / primary / secondary / muted / accent / border / input / ring / surface-*）
+ * 2. 语义状态色（success / warning / info / destructive + -subtle）
+ * 3. 数据方向色（delta-positive / delta-negative / delta-neutral + -subtle）
+ * 4. 图表分类色（chart-1..6 + mist，hue-locked）
+ * 5. 资产类型色环（type-*，仅用于识别元素）
+ * 6. 数据类型徽章色（dtype-*）与 Workflow 节点分类色（node-*）
+ * 7. 侧边栏映射（sidebar-*）
+ */
+[data-surface-mode="poster"],
+:root {
+  /* === Light 三层建筑表面层级 v3.1（瑞士精密工业级微对比，层间 ΔL ≥ 0.020）===
+     L0 壳层/侧边栏 (--sidebar: #EAEEF3, L=0.948)
+     < L1 页面主画布 (--background / --surface-canvas: #F2F5F8, L=0.968)
+     < L2 纯白数据卡片 (--card / --popover: #FFFFFF, L=1.000)
+     L3 凹陷/表头/胶囊面 (--surface-subtle / --muted: #E8ECF0, L=0.942) */
+  --background: oklch(0.968 0.005 252);
+  --foreground: oklch(0.152 0.028 260);
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.152 0.028 260);
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.152 0.028 260);
+
+  /* 品牌主色：深工业翡翠绿（WCAG AA ≥ 5.0:1 on card & subtle）完整交互梯度 */
+  --primary: oklch(0.495 0.142 162.5);
+  --primary-foreground: oklch(0.99 0.004 162);
+  --primary-hover: oklch(0.448 0.142 162.5);
+  --primary-active: oklch(0.405 0.135 162.5);
+  --primary-subtle: oklch(0.968 0.024 162.5);
+  --primary-border: oklch(0.81 0.085 162.5);
+  --primary-ring: oklch(0.495 0.142 162.5 / 0.22);
+
+  /* AI / 智能推理双轨专属色（星云靛蓝，与业务操作翡翠绿解耦，克制凸显推理与自动预填能力） */
+  --ai-accent: oklch(0.51 0.195 268);
+  --ai-foreground: oklch(0.99 0.004 268);
+  --ai-subtle: oklch(0.962 0.024 268);
+  --ai-border: oklch(0.84 0.075 268);
+
+  --secondary: oklch(0.958 0.006 252);
+  --secondary-foreground: oklch(0.22 0.025 258);
+  --muted: oklch(0.942 0.007 252);
+  --muted-foreground: oklch(0.475 0.025 256);
+  --accent: oklch(0.952 0.008 252);
+  --accent-foreground: oklch(0.18 0.028 258);
+  --destructive: oklch(0.565 0.232 25.5);
+  --destructive-foreground: oklch(0.99 0.004 25);
+
+  /* 细腻 Hairline 边框与交互强边框 */
+  --border-subtle: oklch(0.935 0.007 252);
+  --border: oklch(0.900 0.010 252);
+  --border-strong: oklch(0.835 0.014 252);
+  --border-highlight: rgb(255 255 255 / 0.88);
+  --input: oklch(0.885 0.012 252);
+  --ring: oklch(0.495 0.142 162.5);
+
+  /* 补充表面材质：浅色凹陷区 / 图形画布 / 毛玻璃 / 悬停选中 / 遮罩 / 代码终端 */
+  --surface-subtle: oklch(0.942 0.007 252);
+  --surface-canvas: oklch(0.968 0.005 252);
+  --canvas-dot: oklch(0.845 0.012 252);
+  --canvas-grid: oklch(0.925 0.008 252);
+  --surface-glass: rgb(255 255 255 / 0.84);
+  --blur-glass: 12px;
+  --overlay-scrim: rgb(15 23 42 / 0.24);
+  --surface-hover: oklch(0.955 0.012 162.5 / 0.55);
+  --surface-selected: oklch(0.955 0.032 162.5 / 0.78);
+  --surface-code: oklch(0.952 0.007 252);
+  --surface-code-foreground: oklch(0.205 0.028 258);
+
+  /* PR-093 F5：语义状态 token（与 .dark 成对定义）；含 -subtle 底色与 -border 描边（均满足 WCAG AA） */
+  /* success 与品牌翡翠绿（162.5°）解耦为森林绿（148°），warning 收敛至琥珀棕（62°） */
+  --success: oklch(0.485 0.145 148);
+  --warning: oklch(0.535 0.155 62);
+  /* info 统一为 blue 系（与链接/「运行中」认知一致）；teal 留给图表（chart-2） */
+  --info: oklch(0.535 0.17 256);
+  --success-subtle: oklch(0.968 0.028 148);
+  --warning-subtle: oklch(0.978 0.028 85);
+  --destructive-subtle: oklch(0.968 0.018 19);
+  --info-subtle: oklch(0.965 0.018 254);
+  --success-border: oklch(0.82 0.085 148);
+  --warning-border: oklch(0.85 0.095 62);
+  --destructive-border: oklch(0.84 0.085 20);
+  --info-border: oklch(0.84 0.075 254);
+  /* 未读态 / 通知提示圆点（与成功/告警状态解耦） */
+  --indicator-unread: var(--info);
+
+  /* 数据方向/归因语义色：默认正向=success、负向=destructive、中性=muted-foreground */
+  --delta-positive: var(--success);
+  --delta-positive-subtle: var(--success-subtle);
+  --delta-negative: var(--destructive);
+  --delta-negative-subtle: var(--destructive-subtle);
+  --delta-neutral: var(--muted-foreground);
+  --delta-neutral-subtle: var(--muted);
+
+  /* 图表分类色板（--chart-1..6）：hue-locked 双模式 —— 同一序列在亮/暗下保持同一色相，
+     仅提升暗色亮度/饱和度。主序与品牌主色解耦：steel-blue(250) / teal(188) / emerald(162.5) /
+     amber(68.5) / violet(292) / coral(35)。 */
+  --chart-1: oklch(0.53 0.16 250);
+  --chart-2: oklch(0.54 0.125 188);
+  --chart-3: oklch(0.51 0.145 162.5);
+  --chart-4: oklch(0.655 0.158 68.5);
+  --chart-5: oklch(0.545 0.215 292);
+  --chart-6: oklch(0.625 0.195 35);
+  /* 趋势图成功序列专用雾蓝：低饱和蓝（chroma 0.08），与 info 的高饱和蓝拉开距离 */
+  --mist: oklch(0.64 0.075 250);
+
+  /* 资产类型色环：十三类资产固定色相，仅用于「识别元素」（列表图标 / 画布节点色条 /
+     MiniMap 色块 / 统计 chips）。禁止大面积底色、正文文字色与状态表达。亮暗成对定义，
+     --type-object 与品牌翡翠绿解耦为钢青（235°），--type-workflow 移至 305° 远离 --ai-accent（268°） */
+  --type-object: oklch(0.46 0.11 235);
+  --type-dataset: var(--info);
+  --type-source: oklch(0.52 0.028 255);
+  --type-pipeline: oklch(0.56 0.16 296);
+  --type-workflow: oklch(0.52 0.185 305);
+  --type-metric: oklch(0.51 0.12 188);
+  --type-app: oklch(0.545 0.185 18);
+  --type-function: oklch(0.52 0.105 50);
+  --type-decision: oklch(0.55 0.19 340);
+  --type-action: oklch(0.545 0.155 62);
+  --type-profile: var(--warning);
+  --type-media: oklch(0.52 0.165 356);
+  --type-blueprint: oklch(0.49 0.125 216);
+
+  /* 数据类型徽章色（变量选择器 / 表达式徽章 / 属性类型标签共用） */
+  --dtype-string: var(--info);
+  --dtype-number: oklch(0.58 0.17 45);
+  --dtype-boolean: oklch(0.54 0.18 296);
+  --dtype-object: var(--warning);
+  --dtype-array: var(--success);
+
+  /* Workflow 节点 6 大功能分类色（收敛 20+ 节点硬编码 hex） */
+  --node-trigger: var(--success);
+  --node-ai: oklch(0.54 0.2 285);
+  --node-data: var(--info);
+  --node-logic: oklch(0.55 0.19 340);
+  --node-action: oklch(0.51 0.135 192);
+  --node-human: var(--warning);
+
+  /* L0 侧边栏与 inset 壳层（淡建筑冷灰 #EAEEF3，让 L1/L2 工作区清晰浮起） */
+  --sidebar: oklch(0.948 0.008 252);
+  --sidebar-foreground: oklch(0.235 0.026 258);
+  --sidebar-primary: var(--primary);
+  --sidebar-primary-foreground: var(--primary-foreground);
+  --sidebar-accent: oklch(0.932 0.012 252);
+  --sidebar-accent-foreground: oklch(0.152 0.028 260);
+  --sidebar-border: oklch(0.895 0.010 252);
+  --sidebar-ring: var(--ring);
+}
+
+.dark {
+  /* === Dark 三层深色景深 + 高可读正文（告别发闷灰字）===
+     L0 侧边栏 (--sidebar: 0.122) < L1 画布 (--background: 0.148) < L2 卡片 (--card: 0.192) */
+  --background: oklch(0.148 0.006 270);
+  --foreground: oklch(0.928 0.008 265);
+  --card: oklch(0.192 0.007 270);
+  --card-foreground: oklch(0.928 0.008 265);
+  --popover: oklch(0.202 0.008 270);
+  --popover-foreground: oklch(0.928 0.008 265);
+  --primary: oklch(0.696 0.165 162.5);
+  --primary-foreground: oklch(0.14 0.032 162.5);
+  --primary-hover: oklch(0.74 0.165 162.5);
+  --primary-active: oklch(0.64 0.158 162.5);
+  --primary-subtle: oklch(0.25 0.055 162.5);
+  --primary-border: oklch(0.42 0.095 162.5);
+  --primary-ring: oklch(0.696 0.165 162.5 / 0.28);
+
+  --ai-accent: oklch(0.72 0.165 268);
+  --ai-foreground: oklch(0.15 0.03 268);
+  --ai-subtle: oklch(0.25 0.06 268);
+  --ai-border: oklch(0.42 0.105 268);
+
+  --secondary: oklch(0.255 0.008 270);
+  --secondary-foreground: oklch(0.89 0.008 265);
+  --muted: oklch(0.245 0.008 270);
+  --muted-foreground: oklch(0.68 0.014 265);
+  --accent: oklch(0.265 0.009 270);
+  --accent-foreground: oklch(0.928 0.008 265);
+  --destructive: oklch(0.704 0.191 22.216);
+  --destructive-foreground: oklch(0.985 0.004 25);
+  --border-subtle: oklch(0.228 0.007 270);
+  --border: oklch(0.268 0.008 270);
+  --border-strong: oklch(0.35 0.011 270);
+  --border-highlight: rgb(255 255 255 / 0.07);
+  --input: oklch(0.31 0.01 270);
+  --ring: oklch(0.696 0.165 162.5);
+
+  --surface-subtle: oklch(0.172 0.006 270);
+  --surface-canvas: oklch(0.138 0.006 270);
+  --canvas-dot: oklch(0.285 0.009 270);
+  --canvas-grid: oklch(0.215 0.007 270);
+  --surface-glass: rgb(24 25 32 / 0.80);
+  --blur-glass: 14px;
+  --overlay-scrim: rgb(0 0 0 / 0.62);
+  --surface-hover: oklch(0.25 0.03 162.5 / 0.45);
+  --surface-selected: oklch(0.25 0.055 162.5 / 0.72);
+  --surface-code: oklch(0.118 0.006 270);
+  --surface-code-foreground: oklch(0.88 0.01 265);
+
+  /* PR-093 F5：语义状态 token（dark 变体，与 :root 色相锁定） */
+  --success: oklch(0.70 0.155 148);
+  --warning: oklch(0.769 0.175 62);
+  --info: oklch(0.72 0.15 256);
+  --success-subtle: oklch(0.265 0.055 148);
+  --warning-subtle: oklch(0.275 0.07 62);
+  --destructive-subtle: oklch(0.268 0.08 25.5);
+  --info-subtle: oklch(0.258 0.06 256);
+  --success-border: oklch(0.42 0.095 148);
+  --warning-border: oklch(0.45 0.105 62);
+  --destructive-border: oklch(0.44 0.115 25.5);
+  --info-border: oklch(0.43 0.095 256);
+  --indicator-unread: var(--info);
+
+  --delta-positive: var(--success);
+  --delta-positive-subtle: var(--success-subtle);
+  --delta-negative: var(--destructive);
+  --delta-negative-subtle: var(--destructive-subtle);
+  --delta-neutral: var(--muted-foreground);
+  --delta-neutral-subtle: var(--muted);
+
+  /* 图表分类色板 dark 变体：与 :root 逐位 hue-locked，仅提亮 */
+  --chart-1: oklch(0.71 0.16 250);
+  --chart-2: oklch(0.705 0.135 188);
+  --chart-3: oklch(0.72 0.165 162.5);
+  --chart-4: oklch(0.79 0.16 68.5);
+  --chart-5: oklch(0.715 0.18 292);
+  --chart-6: oklch(0.745 0.175 35);
+  --mist: oklch(0.76 0.06 250);
+
+  /* 资产类型色环（dark 变体，与 :root 成对） */
+  --type-object: oklch(0.70 0.12 235);
+  --type-dataset: var(--info);
+  --type-source: oklch(0.72 0.04 255);
+  --type-pipeline: oklch(0.72 0.14 296);
+  --type-workflow: oklch(0.72 0.165 305);
+  --type-metric: oklch(0.72 0.115 188);
+  --type-app: oklch(0.72 0.16 18);
+  --type-function: oklch(0.72 0.115 50);
+  --type-decision: oklch(0.73 0.16 340);
+  --type-action: oklch(0.79 0.16 62);
+  --type-profile: var(--warning);
+  --type-media: oklch(0.73 0.15 356);
+  --type-blueprint: oklch(0.72 0.125 216);
+
+  --dtype-string: var(--info);
+  --dtype-number: oklch(0.75 0.16 45);
+  --dtype-boolean: oklch(0.73 0.16 296);
+  --dtype-object: var(--warning);
+  --dtype-array: var(--success);
+
+  --node-trigger: var(--success);
+  --node-ai: oklch(0.73 0.17 285);
+  --node-data: var(--info);
+  --node-logic: oklch(0.73 0.16 340);
+  --node-action: oklch(0.74 0.13 192);
+  --node-human: var(--warning);
+
+  --sidebar: oklch(0.122 0.006 270);
+  --sidebar-foreground: oklch(0.86 0.008 265);
+  --sidebar-primary: var(--primary);
+  --sidebar-primary-foreground: var(--primary-foreground);
+  --sidebar-accent: oklch(0.22 0.008 270);
+  --sidebar-accent-foreground: oklch(0.95 0.006 265);
+  --sidebar-border: oklch(0.24 0.008 270);
+  --sidebar-ring: var(--ring);
+}
+
+
+/**
+ * Design System v3 · 语义排版标尺（8 档语义字阶 + Display KPI 字族契约）。
+ * 全站字号底线严格为 11px（--text-micro），彻底淘汰 8/9/10px 任意字号。
+ */
+:root {
+  --text-kpi-lg: 1.75rem;           /* 28px */
+  --text-kpi-lg-lh: 2rem;           /* 32px */
+  --text-kpi-md: 1.25rem;           /* 20px */
+  --text-kpi-md-lh: 1.625rem;       /* 26px */
+  --text-page-title: 1.25rem;       /* 20px */
+  --text-page-title-lh: 1.75rem;    /* 28px */
+  --text-section-title: 0.9375rem;  /* 15px */
+  --text-section-title-lh: 1.375rem;/* 22px */
+  --text-body: 0.875rem;            /* 14px */
+  --text-body-lh: 1.3125rem;        /* 21px */
+  --text-compact: 0.8125rem;        /* 13px */
+  --text-compact-lh: 1.125rem;      /* 18px */
+  --text-caption: 0.75rem;          /* 12px */
+  --text-caption-lh: 1rem;          /* 16px */
+  --text-micro: 0.6875rem;          /* 11px */
+  --text-micro-lh: 0.875rem;        /* 14px */
+  --text-code: 0.75rem;             /* 12px */
+  --text-code-lh: 1.125rem;         /* 18px */
+}
+
+
+/**
+ * Design System v3 · 物理动效与微交互 Token（3 档时长 + 2 条物理缓动曲线）。
+ */
+:root {
+  --duration-instant: 90ms;
+  --duration-fast: 160ms;
+  --duration-normal: 240ms;
+
+  /* Linear / Apple 级刹停曲线与弹性微反馈 */
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+@keyframes ds-shimmer {
+  0% {
+    background-position: 200% 0;
+  }
+  100% {
+    background-position: -200% 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --duration-instant: 1ms;
+    --duration-fast: 1ms;
+    --duration-normal: 1ms;
+  }
+}
+
+
+/**
+ * Design System v3 · 空间密度、控件高度与图标线宽契约。
+ *
+ * 支持 Comfortable（默认，展示与日常平衡）与 Compact（高频计划/分析师紧凑模式）：
+ * 在 <html data-density="compact"> 时全局无缝切换表格行高、卡片留白与控件高度。
+ */
+:root {
+  /* 统一控件高度（3 档） */
+  --control-sm: 1.75rem;   /* 28px */
+  --control-md: 2rem;      /* 32px */
+  --control-lg: 2.25rem;   /* 36px */
+
+  /* Linear / Raycast 级轻盈图标线宽（替代默认粗笨的 2.0px） */
+  --icon-stroke: 1.65;
+
+  /* 舒适密度默认参数 */
+  --table-row-py: 0.625rem;  /* 10px */
+  --table-head-h: 2.25rem;   /* 36px */
+  --card-py: 1.25rem;        /* 20px */
+  --card-px: 1.5rem;         /* 24px */
+  --card-gap: 1rem;          /* 16px */
+}
+
+html[data-density="compact"] {
+  --control-sm: 1.5rem;      /* 24px */
+  --control-md: 1.75rem;     /* 28px */
+  --control-lg: 2rem;        /* 32px */
+  --table-row-py: 0.375rem;  /* 6px */
+  --table-head-h: 1.875rem;  /* 30px */
+  --card-py: 0.875rem;       /* 14px */
+  --card-px: 1rem;           /* 16px */
+  --card-gap: 0.625rem;      /* 10px */
+}
+
+/* 粗指针（触屏手机/平板）触控热区兜底（WCAG 2.5.8 / Apple HIG 40-44px） */
+@media (pointer: coarse) {
+  :root,
+  html[data-density="compact"] {
+    --control-sm: 2.5rem;    /* 40px */
+    --control-md: 2.75rem;   /* 44px */
+    --control-lg: 2.75rem;   /* 44px */
+  }
+}
+
+
+/**
+ * 几何、阴影（Elevation）与层级（Z-Index）Token。
+ */
+:root {
+  /* 数据产品圆角基准（Linear/Vercel 系，弱圆角）：sm=4px, md=6px, lg=8px, xl=12px。
+     卡片/面板/按钮一律走 radius 语义类，禁止 2xl 及以上大圆角 */
+  --radius: 0.5rem;
+
+  /* 4 档冷调弥散语义阴影 + 1px 顶部微光高光：赋予卡片宝石切割级精致边界 */
+  --shadow-card: 0 1px 2px 0 rgb(15 23 42 / 0.045), 0 2px 6px -1px rgb(15 23 42 / 0.03), inset 0 1px 0 0 rgb(255 255 255 / 0.88);
+  --shadow-inset-frame: 0 2px 8px -2px rgb(15 23 42 / 0.055), 0 0 0 1px rgb(15 23 42 / 0.055);
+  --shadow-popover: 0 6px 20px -4px rgb(15 23 42 / 0.10), 0 2px 6px -2px rgb(15 23 42 / 0.045);
+  --shadow-modal: 0 24px 52px -12px rgb(15 23 42 / 0.18), 0 8px 20px -6px rgb(15 23 42 / 0.07), 0 0 0 1px rgb(15 23 42 / 0.04);
+
+  /* 层级契约（消灭魔法 z-index） */
+  --z-sticky: 10;
+  --z-canvas-panel: 20;
+  --z-header: 30;
+  --z-overlay: 40;
+  --z-modal: 50;
+  --z-toast: 60;
+}
+
+.dark {
+  --shadow-card: 0 1px 2px 0 rgb(0 0 0 / 0.28), 0 1px 3px 0 rgb(0 0 0 / 0.18);
+  --shadow-inset-frame: 0 1px 4px 0 rgb(0 0 0 / 0.35), 0 0 0 1px rgb(255 255 255 / 0.05);
+  --shadow-popover: 0 8px 20px -4px rgb(0 0 0 / 0.42), 0 2px 6px -2px rgb(0 0 0 / 0.26);
+  --shadow-modal: 0 20px 44px -8px rgb(0 0 0 / 0.56), 0 6px 16px -4px rgb(0 0 0 / 0.36);
+}

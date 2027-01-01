@@ -1,0 +1,147 @@
+name: Release npm Packages
+
+on:
+  push:
+    tags:
+      - 'v*'
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: 'Release tag to publish (e.g. v0.2.0)'
+        required: true
+        type: string
+      dist_tag:
+        description: 'Override npm dist-tag (optional; auto-inferred from SemVer prerelease if empty)'
+        required: false
+        type: string
+
+concurrency:
+  group: release-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    name: Build, Verify & Publish to npm
+    runs-on: ubuntu-latest
+    environment: release
+    permissions:
+      contents: write
+      id-token: write
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.tag || github.ref }}
+
+      - name: Resolve version and dist-tag
+        id: meta
+        shell: bash
+        run: |
+          TAG_NAME="${{ inputs.tag || github.ref_name }}"
+          VERSION="${TAG_NAME#v}"
+          DIST_TAG="${{ inputs.dist_tag }}"
+          if [[ -z "${DIST_TAG}" ]]; then
+            if [[ "${VERSION}" == *-* ]]; then
+              PRE="${VERSION#*-}"
+              DIST_TAG="${PRE%%.*}"
+            else
+              DIST_TAG="latest"
+            fi
+          fi
+          echo "tag=${TAG_NAME}" >> "${GITHUB_OUTPUT}"
+          echo "version=${VERSION}" >> "${GITHUB_OUTPUT}"
+          echo "dist_tag=${DIST_TAG}" >> "${GITHUB_OUTPUT}"
+          echo "Resolved tag=${TAG_NAME}, version=${VERSION}, dist_tag=${DIST_TAG}"
+
+      - name: Verify package.json versions match tag
+        shell: bash
+        run: |
+          node -e '
+            const fs = require("node:fs");
+            const expected = process.argv[1];
+            const dirs = [
+              "packages/osdk-runtime",
+              "packages/osdk-react",
+              "packages/osdk-vue",
+              "packages/create-loambase-app",
+            ];
+            for (const dir of dirs) {
+              const pkg = JSON.parse(fs.readFileSync(dir + "/package.json", "utf8"));
+              if (pkg.version !== expected) {
+                throw new Error(pkg.name + " version " + pkg.version + " !== tag version " + expected);
+              }
+            }
+            console.log("All 4 public npm package.json versions match " + expected);
+          ' "${{ steps.meta.outputs.version }}"
+
+      - name: Setup pnpm
+        uses: pnpm/action-setup@v4
+        with:
+          version: 12
+
+      - name: Setup Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          registry-url: 'https://registry.npmjs.org'
+
+      - name: Upgrade npm CLI for OIDC Trusted Publishing (>= 11.5.1)
+        run: npm install -g npm@latest && npm --version
+
+      - name: Install dependencies
+        run: pnpm install --no-frozen-lockfile
+
+      - name: Build, typecheck & test
+        run: pnpm build && pnpm typecheck && pnpm test
+
+      - name: Publish public packages to npm (OIDC Trusted Publishing with optional first-publish token fallback)
+        shell: bash
+        env:
+          FALLBACK_NPM_TOKEN: ${{ secrets.NPM_TOKEN }}
+        run: |
+          set -euo pipefail
+          VERSION="${{ steps.meta.outputs.version }}"
+          DIST_TAG="${{ steps.meta.outputs.dist_tag }}"
+          TMP_PACK_DIR="$(mktemp -d)"
+          TMP_NPMRC="$(mktemp)"
+          trap 'rm -rf "${TMP_PACK_DIR}" "${TMP_NPMRC}"' EXIT
+
+          NPM_AUTH_ARGS=()
+          if [[ -n "${FALLBACK_NPM_TOKEN}" ]]; then
+            echo "Using temporary release environment NPM_TOKEN (bootstrap mode)."
+            printf 'registry=https://registry.npmjs.org/\n//registry.npmjs.org/:_authToken=%s\n' "${FALLBACK_NPM_TOKEN}" > "${TMP_NPMRC}"
+            chmod 600 "${TMP_NPMRC}"
+            NPM_AUTH_ARGS=(--userconfig "${TMP_NPMRC}")
+          else
+            echo "Using GitHub OIDC Trusted Publishing (zero long-lived NPM_TOKEN)."
+            unset NODE_AUTH_TOKEN || true
+            printf 'registry=https://registry.npmjs.org/\n' > "${TMP_NPMRC}"
+            NPM_AUTH_ARGS=(--userconfig "${TMP_NPMRC}")
+          fi
+
+          for dir in packages/osdk-runtime packages/osdk-react packages/osdk-vue packages/create-loambase-app; do
+            PKG_NAME="$(node -p "require('./' + process.argv[1] + '/package.json').name" "${dir}")"
+            if npm view "${PKG_NAME}@${VERSION}" version >/dev/null 2>&1; then
+              echo "[skip] ${PKG_NAME}@${VERSION} is already published on npm."
+              continue
+            fi
+            echo "[pack & publish] ${PKG_NAME}@${VERSION} (tag=${DIST_TAG})"
+            TGZ="$(cd "${dir}" && pnpm pack --pack-destination "${TMP_PACK_DIR}" | tail -n 1)"
+            if [[ ! -f "${TGZ}" ]]; then
+              TGZ="${TMP_PACK_DIR}/$(basename "${TGZ}")"
+            fi
+            npm publish "${TGZ}" --access public --provenance --tag "${DIST_TAG}" "${NPM_AUTH_ARGS[@]}"
+          done
+
+      - name: Create GitHub Release
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          TAG="${{ steps.meta.outputs.tag }}"
+          if gh release view "${TAG}" >/dev/null 2>&1; then
+            echo "GitHub Release ${TAG} already exists."
+          else
+            gh release create "${TAG}" --title "${TAG}" --generate-notes
+          fi

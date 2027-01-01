@@ -1,0 +1,24 @@
+{
+  "name": "fin-contagion-galaxy-warroom",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "description": "产业金融担保链星系穿透 × 多米诺违约传染沙盘（澄明金控）",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build --base=./",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@loambase/osdk-react": "workspace:*",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0"
+  },
+  "devDependencies": {
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "@vitejs/plugin-react": "^4.3.4",
+    "typescript": "^5.7.2",
+    "vite": "^6.0.0"
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "name": "loambase-osdk-ts",
+  "version": "0.2.0",
+  "private": true,
+  "type": "module",
+  "description": "Official open-source TypeScript, React 19, Vue 3 runtimes and app scaffolder for LoamBase Foundry OSDK (Apache-2.0)",
+  "license": "Apache-2.0",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/loambase/loambase-osdk-ts.git"
+  },
+  "engines": {
+    "node": ">=18",
+    "pnpm": ">=9"
+  },
+  "scripts": {
+    "build": "pnpm --filter '@loambase/osdk-runtime' --filter '@loambase/osdk-app-core' build && pnpm --filter '@loambase/osdk-react' --filter '@loambase/osdk-vue' --filter 'create-loambase-app' build",
+    "typecheck": "pnpm -r typecheck",
+    "test": "pnpm -r test",
+    "clean": "pnpm -r clean"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "typescript": "^5.7.2"
+  }
+}

@@ -1,0 +1,60 @@
+{
+  "validateResponse": {
+    "code": 200,
+    "data": {
+      "action_run_id": "run_val_001",
+      "status": "PENDING",
+      "trace_id": "tr_tck_val_001"
+    }
+  },
+  "dryRunResponse": {
+    "code": 200,
+    "data": {
+      "action_run_id": "run_dry_001",
+      "status": "DRY_RUN",
+      "dry_run": true,
+      "dry_run_result": {
+        "affectedObject": "tck_equipment",
+        "primaryKey": "EQ-002",
+        "changes": [{ "field": "status", "before": "FAULT", "after": "IDLE" }]
+      },
+      "trace_id": "tr_tck_dry_001"
+    }
+  },
+  "stageResponse": {
+    "code": 200,
+    "data": {
+      "action_run_id": "run_stage_001",
+      "status": "STAGED",
+      "stage_id": "stg_tck_001",
+      "trace_id": "tr_tck_stg_001"
+    }
+  },
+  "commitResponse": {
+    "code": 200,
+    "data": {
+      "action_run_id": "run_stage_001",
+      "status": "COMMITTED",
+      "result_json": { "dispatched": true, "workOrderId": "WO-2026-009" },
+      "trace_id": "tr_tck_cmt_001"
+    }
+  },
+  "executeResponse": {
+    "code": 200,
+    "data": {
+      "action_run_id": "run_exec_001",
+      "status": "SUCCESS",
+      "result_json": { "dispatched": true, "workOrderId": "WO-2026-010" },
+      "trace_id": "tr_tck_exec_001"
+    }
+  },
+  "functionResponse": {
+    "code": 200,
+    "data": {
+      "runId": "fn_run_001",
+      "status": "SUCCEEDED",
+      "output": { "riskScore": 0.87, "level": "HIGH" },
+      "traceId": "tr_tck_fn_001"
+    }
+  }
+}

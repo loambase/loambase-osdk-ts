@@ -1,0 +1,49 @@
+{
+  "unauthorized": {
+    "status": 401,
+    "body": {
+      "code": "UNAUTHORIZED",
+      "message": "Missing or invalid Bearer token",
+      "traceId": "tr_tck_401"
+    }
+  },
+  "forbiddenCrossTenant": {
+    "status": 403,
+    "body": {
+      "code": "CROSS_TENANT_FORBIDDEN",
+      "message": "Cross-tenant access denied",
+      "traceId": "tr_tck_403"
+    }
+  },
+  "conflict": {
+    "status": 409,
+    "body": {
+      "code": "OBJECT_STATE_CONFLICT",
+      "message": "Action preconditions not satisfied",
+      "traceId": "tr_tck_409",
+      "details": { "expectedStatus": "RUNNING", "actualStatus": "FAULT" }
+    }
+  },
+  "maskedMemberQueryResponse": {
+    "code": 200,
+    "data": {
+      "records": [
+        {
+          "equip_id": "EQ-001",
+          "equip_name": "五轴龙门加工中心 A1",
+          "status": "RUNNING",
+          "unit_cost_cny": "1250000.75",
+          "owner_phone": "***",
+          "owner_email": "***",
+          "operator_id_card": "***"
+        }
+      ],
+      "page": { "total": 1, "current": 1, "size": 20 },
+      "maskedProperties": {
+        "owner_phone": "MASK",
+        "owner_email": "MASK",
+        "operator_id_card": "REDACT"
+      }
+    }
+  }
+}
